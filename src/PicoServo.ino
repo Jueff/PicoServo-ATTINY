@@ -209,11 +209,7 @@ void setupServos(FlashStorage* pStorage, uint8_t basePin)
 void loop()
 {
   // Handle serial commands for Identity feature
-  while (Serial.available())
-  {
-    char c = Serial.read();
-    MllAdminReceive(c);
-  }
+  MllAdminPoll();
 
   // Update Identity blinking
   MllIdentUpdate();
@@ -240,7 +236,8 @@ void loop()
     {
       if (!mllIdentActive)
       {
-        setSignal((Signal)pLEDReceiver->getState());
+        // a failed write to the flash storage has priority over the receiver state
+        setSignal(pStorage->hasWriteError() ? SIG_FLASH_ERROR : (Signal)pLEDReceiver->getState());
       }
       else
       {
@@ -306,6 +303,7 @@ void updateServos(uint8_t ledOffset)
 
 void showCriticalError(const char* message)
 {
+  setSignal(SIG_FLASH_ERROR);
   auto lastTick = millis();
   do
   {
