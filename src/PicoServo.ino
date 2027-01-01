@@ -44,6 +44,7 @@ const char* bootMessage = "MobaLedLib Pico 6x-Servo ATTiny V" STRINGIFY(APP_VERS
 
 #include "LEDReceiver.h"
 #include "ServoConfigurator.h"
+#include "SelectionSignal.h"
 
 // Identity feature and firmware info (~MLLIDENT, ~MLLINFO)
 #define MLL_FW_TYPE "PICOSERVO"
@@ -203,6 +204,7 @@ void setupServos(FlashStorage* pStorage, uint8_t basePin)
   {
     uint8_t pins[3] = { (uint8_t)(basePin+i*3), (uint8_t)(basePin+1 + i * 3), (uint8_t)(basePin+2 + i * 3) };
     pConfigurator[i] = new ServoConfigurator(pStorage, i*3, 3, pins);
+    pConfigurator[i]->setJumpCheck(SERVO_JUMP_CHECK != 0);
   }
 }
 
@@ -246,7 +248,7 @@ void loop()
     }
   }
   MobaLedLib.Update();
-  FastLED.show();                       // Show the LEDs (send the leds[] array to the LED stripe)
+  showLedsWithSelectionSignal(leds[0], pConfigurator, NUM_SERVO_CONTROLLERS);  // Show the LEDs
   button.check();
 }
 

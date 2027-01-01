@@ -1,0 +1,18 @@
+{
+  "name": "PicoServo-Tiny-nocheck",
+  "version": "{APP_VERSION}",
+  "license": "BSL-1.1-or-later",
+  "platform": "MLL512V1",
+  "DE": {
+    "short": "ATTiny kompatibles 6-fach Servomodul (ohne Heartbeat-Schutz, für ältere Servo Konfiguratoren)",
+    "detail": "Steuert bis zu sechs Servos mit einer PicoSoundServo 512 Platine. Das Protokoll ist kompatibel zur ATTiny Version."
+  },
+  "EN": {
+    "short": "ATTiny-compatible 6-channel servo module (without heartbeat protection, for older servo configurators)",
+    "detail": "Controls up to six servos with a PicoSoundServo 512 board. The protocol is compatible with the ATTiny version."
+  },
+  "NL": {
+    "short": "ATTiny-compatibele 6-kanaals servomodule (zonder heartbeatbeveiliging, voor oudere servoconfigurators)",
+    "detail": "Bestuurt maximaal zes servo's met een PicoSoundServo 512-kaart. Het protocol is compatibel met de ATTiny-versie."
+  }
+}
